@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<title>संस्कृत संधी साधक</title>
+<meta name="claude:search" content="Sanskrit sandhi tool in Marathi. Type two Devanagari words (purvapada and uttarapada) and see the joined word with the sandhi rule name and explanation. Covers svara, vyanjana and visarga sandhi as in school Sanskrit textbooks, with example lists. Also known as Sanskrit sandhi generator or sandhi vigraha helper.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Tiro+Devanagari+Marathi&display=swap">
+<style>
+:root{--bg:#F6F3FF;--sf:#fff;--ink:#1A1440;--mut:#5E5A80;--line:#E1DBF5;--hero:#3A1C9E;--sv:#2F5BFF;--vy:#008A5E;--vi:#D81B60;--no:#6F6A92;--onc:#fff;--org:#FF8A3D;--cy:#22D3EE;--yl:#FFD23F;--yt:#2A1D00;--pa:#D9480F;--pb:#0B7C99;--serif:"Tiro Devanagari Marathi","Noto Serif Devanagari","Kokila","Mangal",serif;--sans:"Mukta","Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#120D2B;--sf:#1D1642;--ink:#F1EEFF;--mut:#A9A3D4;--line:#352B6B;--hero:#2A1470;--sv:#8FA8FF;--vy:#3DDC9F;--vi:#FF7FB0;--no:#9C97C6;--onc:#14102E;--pa:#FF9F5A;--pb:#4FD8F0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#120D2B;--sf:#1D1642;--ink:#F1EEFF;--mut:#A9A3D4;--line:#352B6B;--hero:#2A1470;--sv:#8FA8FF;--vy:#3DDC9F;--vi:#FF7FB0;--no:#9C97C6;--onc:#14102E;--pa:#FF9F5A;--pb:#4FD8F0;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1.05rem;line-height:1.6}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+.hero{position:relative;overflow:hidden;background:var(--hero);color:#fff;padding:26px 0 34px;border-radius:0 0 28px 28px}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(90deg,#FF8A3D 0 20%,#FFD23F 20% 40%,#3DDC84 40% 60%,#22D3EE 60% 80%,#FF4D8D 80% 100%)}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,7vw,3rem);line-height:1.2;margin:0 0 6px}
+.hero p{margin:0 0 4px;color:#D8D2FF;max-width:62ch}
+.hero .tip{font-size:.9rem;margin-bottom:18px;opacity:.9}
+.bench{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}
+.fa{--c:#FF8A3D}.fb{--c:#22D3EE}
+.bench .l{display:block;font-size:.95rem;font-weight:600;color:var(--c);margin-bottom:4px}
+.bench input{width:100%;font:inherit;font-family:var(--serif);font-size:1.6rem;color:#fff;background:rgba(255,255,255,.08);background:color-mix(in srgb,var(--c) 16%,transparent);border:2px solid var(--c);border-radius:14px;padding:10px 14px}
+.bench input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.op{font-family:var(--serif);font-size:2.2rem;color:#FFD23F;padding-bottom:8px;line-height:1}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.pill{--p:#FFD23F}.pill:nth-child(2){--p:#FF4D8D}.pill:nth-child(3){--p:#22D3EE}.pill:nth-child(4){--p:#3DDC84}
+.pill input{position:absolute;opacity:0;pointer-events:none}
+.pill span{display:inline-block;font-size:.88rem;padding:4px 12px;border-radius:999px;border:1.5px solid var(--p);color:var(--p);cursor:pointer;user-select:none}
+.pill input:checked+span{background:var(--p);color:#1A1440;font-weight:600}
+.pill input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.result{margin-top:16px;background:var(--sf);color:var(--ink);border-radius:20px;padding:16px 20px 14px;min-height:130px}
+.big{font-family:var(--serif);font-size:clamp(2.2rem,10vw,3.6rem);line-height:1.25;word-break:break-word}
+.pa{color:var(--pa)}.pb{color:var(--pb)}
+mark{background:var(--yl);color:var(--yt);border-radius:8px;padding:0 3px}
+.big.pop{animation:join .35s ease-out}
+.big.pop mark{animation:flash .8s ease-out}
+@keyframes join{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes flash{from{background:transparent}to{background:var(--yl)}}
+@media (prefers-reduced-motion:reduce){.big.pop,.big.pop mark{animation:none}}
+.chip{display:inline-block;color:var(--onc);background:var(--c);border-radius:999px;padding:1px 13px;font-weight:600;font-size:.92rem}
+.c-sv{--c:var(--sv)}.c-vy{--c:var(--vy)}.c-vi{--c:var(--vi)}.c-no{--c:var(--no)}
+.leg{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:.85rem;font-weight:600}
+.note{margin:8px 0 0;color:var(--mut);font-size:.98rem}
+.empty{color:var(--mut);margin:20px 0}
+main{padding-bottom:36px}
+h2{font-family:var(--serif);font-weight:400;font-size:1.7rem;margin:30px 0 2px}
+.hint{color:var(--mut);margin:0 0 12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{font:inherit;cursor:pointer;background:transparent;color:var(--c,var(--ink));border:2px solid var(--c,var(--ink));border-radius:999px;padding:2px 16px;font-weight:600}
+.tab.on{background:var(--c,var(--ink));color:var(--onc)}
+.tab:focus-visible,.exb:focus-visible{outline:3px solid var(--sv);outline-offset:2px}
+.tab.on.c-all{color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.card{background:var(--sf);background:color-mix(in srgb,var(--c) 9%,var(--sf));border:1px solid color-mix(in srgb,var(--c) 30%,var(--line));border-left:7px solid var(--c);border-radius:12px;padding:12px 14px}
+.card h3{margin:0;font-size:1.12rem;color:var(--c)}
+.card h3 small{font-weight:400;color:var(--mut);font-size:.82rem;margin-left:6px}
+.card p{margin:2px 0 8px;color:var(--mut);font-size:.92rem}
+.exs{display:flex;flex-direction:column;gap:4px}
+.exb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;width:100%;font:inherit;cursor:pointer;text-align:left;background:var(--sf);color:var(--ink);border:1px solid color-mix(in srgb,var(--c) 35%,var(--line));border-radius:8px;padding:3px 10px}
+.exb:hover{border-color:var(--c);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 30%,transparent)}
+.exb span.q{color:var(--mut);font-size:.92rem}
+.exb b{font-family:var(--serif);font-weight:400;font-size:1.15rem}
+.credit{margin-top:34px;background:#FFD23F;color:#2A1D00;border-radius:20px;padding:18px 20px;border-bottom:8px solid #FF4D8D}
+.credit strong{font-family:var(--serif);font-weight:400;font-size:1.35rem;color:#3A1C9E}
+.credit p{margin:12px 0 0;color:#4A3A00;font-size:.88rem}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.lang{display:inline-flex;border:2px solid #FFD23F;border-radius:999px;overflow:hidden;flex:none}
+.lang button{font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;background:transparent;color:#FFD23F;border:0;padding:3px 14px}
+.lang button.on{background:#FFD23F;color:#2A1D00}
+.lang button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+@media (max-width:640px){.bench{grid-template-columns:1fr}.op{text-align:center;padding:0}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+ <div class="top"><h1 data-i18n="title"></h1><div class="lang" role="group" aria-label="Language / भाषा"><button data-l="mr">मराठी</button><button data-l="en">English</button></div></div>
+ <p data-i18n="sub"></p>
+ <p class="tip" data-i18n="tip"></p>
+ <div class="bench">
+  <label class="fa"><span class="l" data-i18n="la"></span><input type="text" id="a" value="देव" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <div class="op" aria-hidden="true">+</div>
+  <label class="fb"><span class="l" data-i18n="lb"></span><input type="text" id="b" value="इंद्र" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+ </div>
+ <div class="pills">
+  <label class="pill"><input type="checkbox" id="sp"><span data-i18n="sp"></span></label>
+  <label class="pill"><input type="checkbox" id="pk"><span data-i18n="pk"></span></label>
+  <label class="pill"><input type="checkbox" id="up"><span data-i18n="up"></span></label>
+  <label class="pill"><input type="checkbox" id="ay"><span data-i18n="ay"></span></label>
+ </div>
+ <div class="result" id="out" aria-live="polite"></div>
+</div></header>
+<main class="wrap">
+ <h2 data-i18n="h2"></h2>
+ <p class="hint" data-i18n="hint"></p>
+ <div class="tabs" id="tabs"></div>
+ <div class="grid" id="rules"></div>
+ <footer class="credit"><strong data-i18n="name"></strong><br><span data-i18n="sch"></span><br><span data-i18n="loc"></span><p data-i18n="note"></p></footer>
+</main>
+<script>
+const V={'अ':'','आ':'ा','इ':'ि','ई':'ी','उ':'ु','ऊ':'ू','ऋ':'ृ','ॠ':'ॄ','ऌ':'ॢ','ए':'े','ऐ':'ै','ओ':'ो','औ':'ौ'};
+const M={};for(const k in V)if(V[k])M[V[k]]=k;
+const VIR='्',isC=c=>c>='क'&&c<='ह';
+const grp={'अ':'a','आ':'a','इ':'i','ई':'i','उ':'u','ऊ':'u','ऋ':'r','ॠ':'r','ऌ':'l'};
+const $=i=>document.getElementById(i);
+function endV(w){const l=w[w.length-1];if(M[l])return{stem:w.slice(0,-1),v:M[l]};if(l in V)return{stem:w.slice(0,-1),v:l};return{stem:w,v:'अ'}}
+const att=(s,v)=>{if(!s)return v;const l=s[s.length-1];if(l===VIR)return s.slice(0,-1)+V[v];return isC(l)?s+V[v]:s+v};
+const sec=w=>{const f=w[0];return(f in V)?{k:'V',v:f,r:w.slice(1)}:isC(f)?{k:'C',c:f,r:w.slice(1)}:{k:'X',r:w}};
+const R=(out,rule,note)=>({out,rule,note});
+const varga={'कखगघङ':'ङ','चछजझञ':'ञ','टठडढण':'ण','तथदधन':'न','पफबभम':'म'};
+const jash={'क':'ग','च':'ज','ट':'ड','त':'द','प':'ब'},unv={'ग':'क','ज':'च','ड':'ट','द':'त','ब':'प'},nasOf={'क':'ङ','च':'ञ','ट':'ण','त':'न','प':'म'};
+const nz=s=>(s||'').replace(/[:：]/g,'ः').replace(/[\s\u200b-\u200d]+/g,'');
+const vcd='गघजझडढदधबभयरलवह',vless='कखचछटठतथपफशषस';
+
+function sandhi(a,b,o){
+ a=nz(a);b=nz(b);if(!a||!b)return null;
+ const s=sec(b),L=a[a.length-1],sp=o.sp?'':' ';
+ // विसर्गसंधी
+ if(L==='ः'){
+  const pre=a.slice(0,-1),v1=endV(pre).v;
+  const isV=s.k==='V',voiced=isV||(s.k==='C'&&('ङञणनम'+vcd).includes(s.c));
+  if((pre==='स'||pre==='एष')&&!(isV&&s.v==='अ'))return R(pre+' '+b,'विसर्गलोप (सः/एषः)','सः व एषः यांचा विसर्ग पुढे अ खेरीज कोणताही स्वर किंवा व्यंजन आल्यास लोप पावतो; अ आल्यास सोऽ / एषोऽ होते.');
+  if(s.k==='C'){
+   const m={'च':'श','छ':'श','ट':'ष','ठ':'ष','त':'स','थ':'स'};
+   if(m[s.c])return R(pre+m[s.c]+VIR+b,'विसर्गसंधी – श्/ष्/स् आदेश','विसर्गापुढे च/छ असल्यास श्, ट/ठ असल्यास ष्, त/थ असल्यास स् होतो.');
+   if('कखपफशषस'.includes(s.c))return R(a+' '+b,'विसर्ग कायम','विसर्गापुढे अघोष व्यंजन (क ख प फ श ष स) असल्यास विसर्ग तसाच राहतो.');
+  }
+  if(s.k==='C'&&s.c==='र'&&v1!=='अ'&&v1!=='आ'){const lg={'ि':'ी','ु':'ू','ृ':'ॄ'},z=pre[pre.length-1];return R((lg[z]?pre.slice(0,-1)+lg[z]:pre)+' '+b,'विसर्गसंधी – विसर्गलोप व दीर्घ','विसर्गापुढे र् आल्यास विसर्गाचा लोप होतो व मागील ह्रस्व स्वर दीर्घ होतो.')}
+  if(v1==='अ'){
+   if(isV&&s.v==='अ')return R(pre+'ोऽ'+s.r,'विसर्गसंधी – उत्व (अः + अ = ओऽ)','अः नंतर अ आल्यास विसर्गाचा ओ होतो व अ चा लोप होऊन अवग्रह (ऽ) येतो.');
+   if(isV)return R(pre+' '+b,'विसर्गलोप','अः नंतर अ खेरीज स्वर आल्यास विसर्गाचा लोप होतो; संधी होत नाही.');
+   if(voiced)return R(pre+'ो'+sp+b,'विसर्गसंधी – उत्व (अः + घोष = ओ)','अः नंतर घोष व्यंजन आल्यास विसर्गाचा ओ होतो.');
+  }else if(v1==='आ'){
+   if(voiced)return R(pre+' '+b,'विसर्गलोप','आः नंतर स्वर किंवा घोष व्यंजन आल्यास विसर्गाचा लोप होतो.');
+  }else if(voiced){
+   return R(isV?pre+'र'+V[s.v]+s.r:pre+'र्'+b,'विसर्गसंधी – रेफ (र्) आदेश','अ/आ खेरीज स्वरानंतरचा विसर्ग, पुढे स्वर किंवा घोष व्यंजन असल्यास, र् होतो.');
+  }
+  return R(a+' '+b,'विसर्गसंधी नाही','या जोडणीसाठी वेगळा नियम लागू होत नाही.');
+ }
+ // व्यंजनसंधी (पूर्वपद व्यंजनान्त)
+ if(L===VIR){
+  const c=a[a.length-2],st=a.slice(0,-2),j=(n,x)=>st+n+VIR+x;
+  if(c==='म'){
+   if(s.k==='V')return R(st+'म'+V[s.v]+s.r,'म् + स्वर','म् पुढे स्वर आल्यास तो स्वराला जोडला जातो.');
+   if(s.k==='C'){
+    if(s.c==='म')return R(a+b,'संधी नाही','म् + म = म्म.');
+    let alt='';for(const k in varga)if(k.includes(s.c))alt=st+varga[k]+VIR+b;
+    return R(st+'ं'+sp+b,'अनुस्वारसंधी (म् + व्यंजन)','पदान्त म् पुढे व्यंजन आल्यास म् चा अनुस्वार होतो.'+(alt?' परसवर्ण रूप: '+alt:''));
+   }
+  }
+  if(s.k==='V'){
+   if('ङणन'.includes(c)&&!'ाीूेैोौॄआईऊएऐओऔॠ'.includes(a[a.length-3]||'ा'))return R(st+c+VIR+c+V[s.v]+s.r,'द्वित्वसंधी','ह्रस्व स्वरानंतरचा पदान्त ङ्/ण्/न् पुढे स्वर आल्यास द्वित्व होतो.');
+   if('कचटतप'.includes(c))return R(st+jash[c]+V[s.v]+s.r,'जश्त्वसंधी','वर्गातील पहिले अक्षर पुढे स्वर आल्यास त्याच वर्गातील तिसरे (ग/ज/ड/द/ब) होते.');
+   return R(st+c+V[s.v]+s.r,'व्यंजन + स्वर','अंत्य व्यंजन स्वराला जोडले जाते.');
+  }
+  if(s.k==='C'){
+   const sc=s.c;
+   if('तदन'.includes(c)){
+    if('चछजझ'.includes(sc))return R(j(c==='न'?'ञ':('जझ'.includes(sc)?'ज':'च'),b),'श्चुत्वसंधी','त्/द्/न् पुढे च-वर्ग आल्यास तो च-वर्गात बदलतो (च/ज/ञ).');
+    if(sc==='श')return R(c==='न'?j('ञ',b):st+'च'+VIR+'छ'+s.r,'श्चुत्वसंधी','त्/द् + श = च्छ.');
+    if('टठडढ'.includes(sc))return R(j(c==='न'?'ण':('टठ'.includes(sc)?'ट':'ड'),b),'ष्टुत्वसंधी','त्/द्/न् पुढे ट-वर्ग आल्यास तो ट-वर्गात बदलतो (ट/ड/ण).');
+    if(sc==='ल'&&c!=='न')return R(j('ल',b),'परसवर्ण (त्/द् + ल = ल्ल)','त्/द् पुढे ल आल्यास तो ल् होतो.');
+    if(sc==='ह'&&c!=='न')return R(st+'द'+VIR+'ध'+s.r,'त्/द् + ह = द्ध','त्/द् पुढे ह आल्यास द्ध होते.');
+    if('नम'.includes(sc)&&c!=='न')return R(j('न',b),'अनुनासिकसंधी','त्/द् पुढे न/म आल्यास न् होतो.');
+    if(c==='त'&&vcd.includes(sc))return R(j('द',b),'जश्त्वसंधी','त् पुढे घोष व्यंजन आल्यास द् होतो.');
+    if(c==='द'&&'कखपफतथसष'.includes(sc))return R(j('त',b),'चर्त्वसंधी','द् पुढे अघोष व्यंजन आल्यास त् होतो.');
+   }else if('कचटप'.includes(c)){
+    if(sc==='ह')return R(st+jash[c]+VIR+{'ग':'घ','ज':'झ','ड':'ढ','ब':'भ'}[jash[c]]+s.r,'जश्त्वसंधी (+ ह)','क्/च्/ट्/प् + ह = ग्घ / ज्झ / ड्ढ / ब्भ.');
+    if(vcd.includes(sc))return R(j(jash[c],b),'जश्त्वसंधी','वर्गातील पहिले अक्षर पुढे घोष व्यंजन आल्यास त्याच वर्गातील तिसरे होते.');
+    if('नम'.includes(sc))return R(j(nasOf[c],b),'अनुनासिकसंधी','क्/ट्/प् पुढे न/म आल्यास त्याच वर्गाचे अनुनासिक (ङ्/ण्/म्) होते.');
+   }else if('गजडब'.includes(c)&&vless.includes(sc))return R(j(unv[c],b),'चर्त्वसंधी','वर्गातील तिसरे अक्षर पुढे अघोष व्यंजन आल्यास त्याच वर्गातील पहिले होते.');
+  }
+  return R(a+b,'संधी नाही','या जोडणीसाठी वेगळा नियम लागू होत नाही.');
+ }
+ // स्वरान्त पूर्वपद
+ if(!(isC(L)||M[L]||L in V))return R(a+b,'संधी नाही','');
+ const e=endV(a),v1=e.v,st=e.stem;
+ if(s.k==='C'){
+  if(s.c==='छ')return R(a+'च्'+b,'छत्वसंधी (स्वर + छ = च्छ)','स्वरानंतर छ आल्यास च् ची भर पडून च्छ होतो (ह्रस्व स्वरानंतर नित्य, दीर्घानंतर वैकल्पिक).');
+  return R(a+b,'संधी नाही','स्वर + व्यंजन यात सामान्यतः बदल होत नाही.');
+ }
+ if(s.k!=='V')return R(a+b,'संधी नाही','');
+ if(o.pk&&'ईऊए'.includes(v1))return R(a+' '+b,'प्रकृतिभाव','द्विवचनी ई/ऊ/ए अंत असलेल्या पदाची संधी होत नाही.');
+ const v2=s.v,r=s.r,g1=grp[v1],g2=grp[v2];
+ if(g1==='a'){
+  if(o.up&&'अआ'.includes(v1)&&(g2==='r'||'एओ'.includes(v2))){
+   if(v2==='ऋ')return R(att(st,'आ')+'र्'+r,'स्वरसंधी – वृद्धी (उपसर्ग + ऋ)','उपसर्गातील अ/आ + ऋकारादि धातू = आर्');
+   if(v2==='ए'&&(r==='ति'||r==='धते'))return R(att(st,'ऐ')+r,'स्वरसंधी – वृद्धी (एति / एधते)','उपसर्गातील अ/आ + एति/एधते = ऐ');
+   return R(att(st,v2)+r,'स्वरसंधी – पररूप','उपसर्गातील अ/आ पुढे ए/ओ ने सुरू होणारी धातू आल्यास पर (ए/ओ) रूप होते.');
+  }
+  if(g2==='a')return R(att(st,'आ')+r,'स्वरसंधी – दीर्घ (सवर्ण)','अ/आ + अ/आ = आ');
+  if(g2==='i')return R(att(st,'ए')+r,'स्वरसंधी – गुण','अ/आ + इ/ई = ए');
+  if(g2==='u')return R(att(st,'ओ')+r,'स्वरसंधी – गुण','अ/आ + उ/ऊ = ओ');
+  if(g2==='r')return R(att(st,'अ')+'र्'+r,'स्वरसंधी – गुण','अ/आ + ऋ = अर्');
+  if(g2==='l')return R(att(st,'अ')+'ल्'+r,'स्वरसंधी – गुण','अ/आ + ऌ = अल्');
+  if('एऐ'.includes(v2))return R(att(st,'ऐ')+r,'स्वरसंधी – वृद्धी','अ/आ + ए/ऐ = ऐ');
+  return R(att(st,'औ')+r,'स्वरसंधी – वृद्धी','अ/आ + ओ/औ = औ');
+ }
+ if('iurl'.includes(g1||'-')){
+  if(g1===g2)return R(att(st,{i:'ई',u:'ऊ',r:'ॠ',l:'ऌ'}[g1])+r,'स्वरसंधी – दीर्घ (सवर्ण)','सवर्ण स्वर एकत्र आल्यास दीर्घ स्वर होतो.');
+  const y={i:'य',u:'व',r:'र',l:'ल'}[g1];
+  return R((st?st+VIR:'')+y+V[v2]+r,'स्वरसंधी – यण्','इ/ई→य्, उ/ऊ→व्, ऋ→र्, ऌ→ल् (पुढे असवर्ण स्वर आल्यास).');
+ }
+ if(v1==='ए'){if(v2==='अ'&&!o.ay)return R(a+'ऽ'+r,'स्वरसंधी – पूर्वरूप','ए/ओ पुढे अ आल्यास अ चा लोप होऊन अवग्रह (ऽ) येतो.');return R(att(st,'अ')+'य'+V[v2]+r,'स्वरसंधी – अयादी','ए→अय्');}
+ if(v1==='ऐ')return R(att(st,'आ')+'य'+V[v2]+r,'स्वरसंधी – अयादी','ऐ→आय्');
+ if(v1==='ओ'){if(v2==='अ'&&!o.ay)return R(a+'ऽ'+r,'स्वरसंधी – पूर्वरूप','ए/ओ पुढे अ आल्यास अ चा लोप होऊन अवग्रह (ऽ) येतो.');return R(att(st,'अ')+'व'+V[v2]+r,'स्वरसंधी – अयादी','ओ→अव्');}
+ if(v1==='औ')return R(att(st,'आ')+'व'+V[v2]+r,'स्वरसंधी – अयादी','औ→आव्');
+ return R(a+b,'संधी नाही','');
+}
+
+const S={sp:1},U={up:1},P={pk:1},A={ay:1};
+const RULES=[
+['स्वरसंधी','दीर्घ','अ/आ+अ/आ = आ; इ/ई+इ/ई = ई; उ/ऊ+उ/ऊ = ऊ; ऋ+ऋ = ॠ',[['विद्या','आलय'],['हिम','आलय'],['कवि','इंद्र'],['भानु','उदय'],['मही','ईश']]],
+['स्वरसंधी','गुण','अ/आ+इ/ई = ए; अ/आ+उ/ऊ = ओ; अ/आ+ऋ = अर्',[['देव','इंद्र'],['गण','ईश'],['सूर्य','उदय'],['महा','ऋषि'],['सप्त','ऋषि']]],
+['स्वरसंधी','वृद्धी','अ/आ+ए/ऐ = ऐ; अ/आ+ओ/औ = औ',[['सदा','एव'],['एक','एक'],['महा','औषध'],['जल','ओघ']]],
+['स्वरसंधी','यण्','इ/ई→य्, उ/ऊ→व्, ऋ→र् (पुढे असवर्ण स्वर)',[['इति','आदि'],['अति','अधिक'],['सु','आगत'],['अनु','एषण'],['पितृ','आज्ञा'],['प्रति','एक']]],
+['स्वरसंधी','अयादी','ए→अय्, ऐ→आय्, ओ→अव्, औ→आव्; (ए/ओ + अ पदान्त असल्यास पूर्वरूप; धातू+प्रत्यय असल्यास वरील पर्याय निवडा)',[['ने','अन',A],['नै','अक'],['पो','अन',A],['नौ','इक'],['भौ','उक']]],
+['स्वरसंधी','पूर्वरूप','ए/ओ + अ = ए/ओ + ऽ',[['हरे','अव'],['विष्णो','अव'],['प्रभो','अनुग्रह']]],
+['स्वरसंधी','पररूप / वृद्धी (उपसर्ग + धातू)','उपसर्गातील अ/आ + ए/ओ = ए/ओ; + ऋ = आर्; + एति/एधते = ऐ (वरील पर्याय निवडा)',[['प्र','एजते',U],['उप','ओषति',U],['प्र','ऋच्छति',U],['उप','एति',U]]],
+['स्वरसंधी','प्रकृतिभाव','द्विवचनी ई/ऊ/ए अंताच्या पदाची संधी होत नाही (वरील पर्याय निवडा)',[['हरी','एतौ',P],['कवी','इमौ',P],['विष्णू','इमौ',P]]],
+['व्यंजनसंधी','श्चुत्व','त्/द् + च/छ = च्; त्/द् + ज/झ = ज्; त्/द् + श = च्छ',[['सत्','चित्'],['सत्','जन'],['उत्','ज्वल'],['तत्','शिव'],['सत्','चरित्र']]],
+['व्यंजनसंधी','ष्टुत्व','त्/द् + ट/ठ = ट्; त्/द् + ड/ढ = ड्; (विसर्ग + ट/ठ = ष्)',[['तत्','टीका'],['उत्','डयन'],['रामः','टीकते']]],
+['व्यंजनसंधी','जश्त्व','क्/च्/ट्/त्/प् + स्वर किंवा घोष = ग्/ज्/ड्/द्/ब्; + ह = ग्घ/ज्झ/ड्ढ/द्ध/ब्भ',[['वाक्','ईश'],['सत्','आचार'],['अच्','अंत'],['षट्','आनन'],['दिक्','गज'],['जगत्','ईश'],['वाक्','हरि']]],
+['व्यंजनसंधी','चर्त्व','ग्/ज्/ड्/द्/ब् + अघोष = क्/च्/ट्/त्/प्',[['सद्','कार'],['विपद्','काल'],['उद्','पन्न']]],
+['व्यंजनसंधी','अनुनासिक','क्/ट्/त्/द्/प् + न/म = ङ्/ण्/न्/म्',[['वाक्','मय'],['षट्','मास'],['जगत्','नाथ'],['तद्','मय'],['चित्','मय']]],
+['व्यंजनसंधी','अनुस्वार','पदान्त म् + व्यंजन = अनुस्वार (किंवा परसवर्ण)',[['सम्','गम',S],['सम्','हार',S],['हरिम्','वंदे'],['त्वम्','पठसि'],['सम्','चय',S]]],
+['व्यंजनसंधी','द्वित्व','ह्रस्व स्वरानंतर ङ्/ण्/न् + स्वर = ङ्ङ्/ण्ण्/न्न्',[['तस्मिन्','अपि'],['कुर्वन्','आस्ते'],['प्रत्यङ्','आत्मा']]],
+['व्यंजनसंधी','त्/द् + ल, ह','त्/द् + ल = ल्ल; त्/द् + ह = द्ध',[['तत्','लीन'],['उत्','लेख'],['उत्','हार'],['तत्','हित']]],
+['व्यंजनसंधी','छत्व','स्वर + छ = च्छ',[['वि','छेद'],['आ','छादन'],['परि','छेद'],['संधि','छेद']]],
+['विसर्गसंधी','उत्व','अः + अ = ओऽ; अः + घोष व्यंजन = ओ',[['रामः','अयम्'],['सः','अहम्'],['शिवः','अर्चयति'],['मनः','हर',S],['यशः','दा',S],['बालकः','गच्छति']]],
+['विसर्गसंधी','विसर्गलोप','आः + स्वर/घोष; अः + (अ खेरीज) स्वर; सः/एषः + अ खेरीज स्वर/व्यंजन',[['देवाः','आगताः'],['बालाः','गच्छन्ति'],['कः','आगच्छति'],['सः','गच्छति'],['एषः','विष्णुः'],['सः','इह']]],
+['विसर्गसंधी','रेफ (र्)','अ/आ खेरीज स्वर + विसर्ग + स्वर/घोष = र्',[['हरिः','अत्र'],['कविः','गच्छति'],['गुरुः','वदति'],['पितुः','आज्ञा']]],
+['विसर्गसंधी','रेफलोप व दीर्घ','इः/उः + र = विसर्गलोप व दीर्घ स्वर',[['हरिः','रम्य'],['गुरुः','रक्षति']]],
+['विसर्गसंधी','श्/ष्/स्','विसर्ग + च/छ = श्; ट/ठ = ष्; त/थ = स्',[['रामः','च'],['रामः','तत्र'],['बालः','टीकते'],['हरिः','चरति']]],
+['विसर्गसंधी','विसर्ग कायम','विसर्ग + क/ख/प/फ/श/ष/स = विसर्ग तसाच',[['रामः','कथयति'],['हरिः','पठति'],['रामः','शेते']]]
+];
+const CM=/[\u093E-\u094D\u0901-\u0903\u0962\u0963]/;
+const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function hl(a,b,out){
+ const A=[...nz(a)],B=[...nz(b)],O=[...out];let p=0;
+ while(p<A.length&&p<O.length&&A[p]===O[p])p++;
+ let q=0;while(q<B.length&&q<O.length-p&&B[B.length-1-q]===O[O.length-1-q])q++;
+ let st=p,en=O.length-q;
+ if(st>=en||!O.slice(st,en).join('').trim())st=en=p;
+ else{while(st>0&&(CM.test(O[st])||O[st-1]==='्'))st--;while(en<O.length&&CM.test(O[en]))en++}
+ const J=(x,y)=>esc(O.slice(x,y).join(''));
+ return '<span class="pa">'+J(0,st)+'</span>'+(en>st?'<mark>'+J(st,en)+'</mark>':'')+'<span class="pb">'+J(en,O.length)+'</span>';
+}
+const cat=r=>r.includes('स्वरसंधी')||r.startsWith('प्रकृतिभाव')?'sv':r.includes('विसर्ग')?'vi':r.includes('नाही')?'no':'vy';
+let lang='mr';try{lang=localStorage.getItem('sandhi-lang')==='en'?'en':'mr'}catch(e){}
+const UI={mr:{title:'संस्कृत संधी साधक',sub:'दोन शब्द लिहा. जोडलेला शब्द, बदललेली अक्षरे आणि नियम लगेच दिसतील.',tip:'विसर्गासाठी ः किंवा : चालेल. पहिल्या खात्यात सः+अहम् असे एकत्र लिहिले तरी चालते.',la:'पूर्वपद',lb:'उत्तरपद',sp:'एकपद / समास (जागा नको)',pk:'प्रकृतिभाव (द्विवचन)',up:'उपसर्ग + धातू',ay:'अयादी सक्ती (ने+अन)',h2:'नियम व उदाहरणे',hint:'उदाहरणावर टिचकी मारली की ते वर भरले जाते.',name:'श्री. भूषण दत्तात्रय दातार',sch:'अनंत कृष्ण केळकर हायस्कूल, वाडा',loc:'ता. देवगड, जि. सिंधुदुर्ग',note:'टीप: हे साधन पाठ्यपुस्तकातील प्रमुख संधी-नियमांवर आधारित आहे. काही अपवाद (उदा. वैकल्पिक रूपे) परीक्षेसाठी शिक्षक/पाठ्यपुस्तकातून पडताळून पहा.',all:'सर्व',lg1:'● पूर्वपद',lg2:'संधीचा भाग',lg3:'● उत्तरपद',empty:'दोन्ही शब्द लिहा; निकाल इथे दिसेल.'},
+en:{title:'Sanskrit Sandhi Maker',sub:'Type two words. The joined word, the letters that changed and the rule appear instantly.',tip:'Type in Devanagari. For a visarga use ः or : . You can also type सः+अहम् together in the first box.',la:'First word (पूर्वपद)',lb:'Second word (उत्तरपद)',sp:'One word / compound (no space)',pk:'Prakritibhava (dual)',up:'Prefix + verb root',ay:'Force ayadi (ने+अन)',h2:'Rules and examples',hint:'Tap an example to load it above.',name:'Shri. Bhushan Dattatray Datar',sch:'Anant Krishna Kelkar High School, Wada',loc:'Tal. Devgad, Dist. Sindhudurg',note:'Note: this tool follows the main sandhi rules of the school textbook. For exceptions and optional forms, please check with your teacher or textbook.',all:'All',lg1:'● first word',lg2:'changed part',lg3:'● second word',empty:'Type both words to see the result here.'}};
+const GN={'स्वरसंधी':'Svara sandhi (vowel)','व्यंजनसंधी':'Vyanjana sandhi (consonant)','विसर्गसंधी':'Visarga sandhi'};
+const RULES_EN=[["Dirgha", null], ["Guna", null], ["Vriddhi", null], ["Yan", "इ/ई→य्, उ/ऊ→व्, ऋ→र् (before a dissimilar vowel)"], ["Ayadi", "ए→अय्, ऐ→आय्, ओ→अव्, औ→आव्; (ए/ओ + अ at a word end gives purvarupa; for root + suffix tick the option above)"], ["Purvarupa", null], ["Pararupa / vriddhi (prefix + verb root)", "Prefix-final अ/आ + ए/ओ = ए/ओ; + ऋ = आर्; + एति/एधते = ऐ (tick the option above)"], ["Prakritibhava", "Words ending in the dual ई/ऊ/ए do not undergo sandhi (tick the option above)"], ["Shchutva", null], ["Shtutva", "त्/द् + ट/ठ = ट्; त्/द् + ड/ढ = ड्; (visarga + ट/ठ = ष्)"], ["Jashtva", "क्/च्/ट्/त्/प् + vowel or voiced consonant = ग्/ज्/ड्/द्/ब्; + ह = ग्घ/ज्झ/ड्ढ/द्ध/ब्भ"], ["Chartva", "ग्/ज्/ड्/द्/ब् + unvoiced consonant = क्/च्/ट्/त्/प्"], ["Anunasika (nasal)", null], ["Anusvara", "Word-final म् + consonant = anusvara (or parasavarna form)"], ["Dvitva (doubling)", "After a short vowel, ङ्/ण्/न् + vowel = ङ्ङ्/ण्ण्/न्न्"], ["त्/द् + ल, ह", null], ["Chhatva", "Vowel + छ = च्छ"], ["Utva", "अः + अ = ओऽ; अः + voiced consonant = ओ"], ["Visarga dropped", "आः + vowel/voiced consonant; अः + vowel other than अ; सः/एषः + any consonant or any vowel other than अ"], ["Repha (र्)", "Vowel other than अ/आ + visarga + vowel/voiced consonant = र्"], ["Repha dropped, vowel lengthened", "इः/उः + र = visarga dropped and the vowel lengthened"], ["श् / ष् / स्", "Visarga + च/छ = श्; ट/ठ = ष्; त/थ = स्"], ["Visarga stays", "Visarga + क/ख/प/फ/श/ष/स = visarga unchanged"]];
+const TR=new Map([["विसर्गलोप (सः/एषः)", "Visarga dropped (सः / एषः)"], ["सः व एषः यांचा विसर्ग पुढे अ खेरीज कोणताही स्वर किंवा व्यंजन आल्यास लोप पावतो; अ आल्यास सोऽ / एषोऽ होते.", "The visarga of सः and एषः is dropped before any consonant and before any vowel except अ; before अ they become सोऽ / एषोऽ."], ["विसर्गसंधी – श्/ष्/स् आदेश", "Visarga sandhi: becomes श् / ष् / स्"], ["विसर्गापुढे च/छ असल्यास श्, ट/ठ असल्यास ष्, त/थ असल्यास स् होतो.", "Before च/छ the visarga becomes श्, before ट/ठ it becomes ष्, before त/थ it becomes स्."], ["विसर्ग कायम", "Visarga stays"], ["विसर्गापुढे अघोष व्यंजन (क ख प फ श ष स) असल्यास विसर्ग तसाच राहतो.", "Before an unvoiced consonant (क ख प फ श ष स) the visarga stays as it is."], ["विसर्गसंधी – विसर्गलोप व दीर्घ", "Visarga sandhi: visarga dropped, vowel lengthened"], ["विसर्गापुढे र् आल्यास विसर्गाचा लोप होतो व मागील ह्रस्व स्वर दीर्घ होतो.", "Before र् the visarga is dropped and the preceding short vowel becomes long."], ["विसर्गसंधी – उत्व (अः + अ = ओऽ)", "Visarga sandhi: utva (अः + अ = ओऽ)"], ["अः नंतर अ आल्यास विसर्गाचा ओ होतो व अ चा लोप होऊन अवग्रह (ऽ) येतो.", "After अः, when अ follows, the visarga becomes ओ and the अ is replaced by an avagraha (ऽ)."], ["अः नंतर अ खेरीज स्वर आल्यास विसर्गाचा लोप होतो; संधी होत नाही.", "After अः, when a vowel other than अ follows, the visarga is dropped; no sandhi takes place."], ["विसर्गसंधी – उत्व (अः + घोष = ओ)", "Visarga sandhi: utva (अः + voiced consonant = ओ)"], ["अः नंतर घोष व्यंजन आल्यास विसर्गाचा ओ होतो.", "After अः, before a voiced consonant the visarga becomes ओ."], ["आः नंतर स्वर किंवा घोष व्यंजन आल्यास विसर्गाचा लोप होतो.", "After आः, before a vowel or a voiced consonant the visarga is dropped."], ["विसर्गसंधी – रेफ (र्) आदेश", "Visarga sandhi: becomes र् (repha)"], ["अ/आ खेरीज स्वरानंतरचा विसर्ग, पुढे स्वर किंवा घोष व्यंजन असल्यास, र् होतो.", "A visarga after any vowel other than अ/आ becomes र् before a vowel or a voiced consonant."], ["विसर्गसंधी नाही", "No visarga sandhi"], ["या जोडणीसाठी वेगळा नियम लागू होत नाही.", "No separate rule applies to this combination."], ["म् + स्वर", "म् + vowel"], ["म् पुढे स्वर आल्यास तो स्वराला जोडला जातो.", "When a vowel follows म्, the म् joins the vowel."], ["संधी नाही", "No sandhi"], ["अनुस्वारसंधी (म् + व्यंजन)", "Anusvara sandhi (म् + consonant)"], ["पदान्त म् पुढे व्यंजन आल्यास म् चा अनुस्वार होतो.", "A word-final म् before a consonant becomes an anusvara."], [" परसवर्ण रूप: ", " Parasavarna form: "], ["ह्रस्व स्वरानंतरचा पदान्त ङ्/ण्/न् पुढे स्वर आल्यास द्वित्व होतो.", "After a short vowel, a word-final ङ् / ण् / न् is doubled before a vowel."], ["वर्गातील पहिले अक्षर पुढे स्वर आल्यास त्याच वर्गातील तिसरे (ग/ज/ड/द/ब) होते.", "The first letter of a varga before a vowel becomes the third letter of the same varga (ग/ज/ड/द/ब)."], ["व्यंजन + स्वर", "Consonant + vowel"], ["अंत्य व्यंजन स्वराला जोडले जाते.", "The final consonant joins the vowel."], ["त्/द्/न् पुढे च-वर्ग आल्यास तो च-वर्गात बदलतो (च/ज/ञ).", "त्/द्/न् before a च-varga letter changes into the च-varga (च/ज/ञ)."], ["त्/द्/न् पुढे ट-वर्ग आल्यास तो ट-वर्गात बदलतो (ट/ड/ण).", "त्/द्/न् before a ट-varga letter changes into the ट-varga (ट/ड/ण)."], ["परसवर्ण (त्/द् + ल = ल्ल)", "Parasavarna (त्/द् + ल = ल्ल)"], ["त्/द् पुढे ल आल्यास तो ल् होतो.", "त्/द् before ल becomes ल्."], ["त्/द् पुढे ह आल्यास द्ध होते.", "त्/द् before ह gives द्ध."], ["त्/द् पुढे न/म आल्यास न् होतो.", "त्/द् before न/म becomes न्."], ["त् पुढे घोष व्यंजन आल्यास द् होतो.", "त् before a voiced consonant becomes द्."], ["द् पुढे अघोष व्यंजन आल्यास त् होतो.", "द् before an unvoiced consonant becomes त्."], ["जश्त्वसंधी (+ ह)", "Jashtva sandhi (+ ह)"], ["वर्गातील पहिले अक्षर पुढे घोष व्यंजन आल्यास त्याच वर्गातील तिसरे होते.", "The first letter of a varga before a voiced consonant becomes the third letter of the same varga."], ["क्/ट्/प् पुढे न/म आल्यास त्याच वर्गाचे अनुनासिक (ङ्/ण्/म्) होते.", "क्/ट्/प् before न/म becomes the nasal of its varga (ङ्/ण्/म्)."], ["वर्गातील तिसरे अक्षर पुढे अघोष व्यंजन आल्यास त्याच वर्गातील पहिले होते.", "The third letter of a varga before an unvoiced consonant becomes the first letter of the same varga."], ["छत्वसंधी (स्वर + छ = च्छ)", "Chhatva sandhi (vowel + छ = च्छ)"], ["स्वरानंतर छ आल्यास च् ची भर पडून च्छ होतो (ह्रस्व स्वरानंतर नित्य, दीर्घानंतर वैकल्पिक).", "When छ follows a vowel, a च् is added to give च्छ (always after a short vowel, optional after a long one)."], ["स्वर + व्यंजन यात सामान्यतः बदल होत नाही.", "A vowel followed by a consonant normally does not change."], ["द्विवचनी ई/ऊ/ए अंत असलेल्या पदाची संधी होत नाही.", "Words ending in the dual ई / ऊ / ए do not undergo sandhi."], ["स्वरसंधी – वृद्धी (उपसर्ग + ऋ)", "Svara sandhi: vriddhi (prefix + ऋ)"], ["उपसर्गातील अ/आ + ऋकारादि धातू = आर्", "Prefix-final अ/आ + verb root starting with ऋ = आर्"], ["स्वरसंधी – वृद्धी (एति / एधते)", "Svara sandhi: vriddhi (एति / एधते)"], ["उपसर्गातील अ/आ + एति/एधते = ऐ", "Prefix-final अ/आ + एति/एधते = ऐ"], ["स्वरसंधी – पररूप", "Svara sandhi: pararupa"], ["उपसर्गातील अ/आ पुढे ए/ओ ने सुरू होणारी धातू आल्यास पर (ए/ओ) रूप होते.", "When a prefix ending in अ/आ meets a verb root starting with ए/ओ, the ए/ओ replaces both."], ["स्वरसंधी – दीर्घ (सवर्ण)", "Svara sandhi: dirgha (similar vowels)"], ["स्वरसंधी – गुण", "Svara sandhi: guna"], ["स्वरसंधी – वृद्धी", "Svara sandhi: vriddhi"], ["सवर्ण स्वर एकत्र आल्यास दीर्घ स्वर होतो.", "Two similar vowels merge into one long vowel."], ["स्वरसंधी – यण्", "Svara sandhi: yan"], ["इ/ई→य्, उ/ऊ→व्, ऋ→र्, ऌ→ल् (पुढे असवर्ण स्वर आल्यास).", "इ/ई→य्, उ/ऊ→व्, ऋ→र्, ऌ→ल् (before a dissimilar vowel)."], ["स्वरसंधी – पूर्वरूप", "Svara sandhi: purvarupa"], ["ए/ओ पुढे अ आल्यास अ चा लोप होऊन अवग्रह (ऽ) येतो.", "When अ follows ए/ओ, the अ is dropped and an avagraha (ऽ) appears."], ["स्वरसंधी – अयादी", "Svara sandhi: ayadi"], ["विसर्गलोप", "Visarga dropped"], ["द्वित्वसंधी", "Dvitva sandhi (doubling)"], ["जश्त्वसंधी", "Jashtva sandhi"], ["श्चुत्वसंधी", "Shchutva sandhi"], ["ष्टुत्वसंधी", "Shtutva sandhi"], ["अनुनासिकसंधी", "Anunasika sandhi (nasal)"], ["चर्त्वसंधी", "Chartva sandhi"], ["प्रकृतिभाव", "Prakritibhava (no sandhi)"]]);
+const SEP=' परसवर्ण रूप: ';
+const tr=t=>{if(lang==='mr'||!t)return t;const[h,r]=t.split(SEP);return(TR.get(h)||h)+(r!==undefined?' Parasavarna form: '+r:'')};
+const ui=k=>UI[lang][k];
+function show(){
+ let A=$('a').value,B=$('b').value;
+ if(A.includes('+')&&!B.trim())[A,B]=A.split('+');
+ const r=sandhi(A,B,{sp:$('sp').checked,pk:$('pk').checked,up:$('up').checked,ay:$('ay').checked});
+ $('out').innerHTML=r?'<div class="big pop">'+hl(A,B,r.out)+'</div><span class="chip c-'+cat(r.rule)+'">'+esc(tr(r.rule))+'</span><div class="leg"><span class="pa">'+ui('lg1')+'</span><mark>'+ui('lg2')+'</mark><span class="pb">'+ui('lg3')+'</span></div>'+(r.note?'<p class="note">'+esc(tr(r.note))+'</p>':''):'<p class="empty">'+ui('empty')+'</p>';
+}
+const GR=['all','स्वरसंधी','व्यंजनसंधी','विसर्गसंधी'],GC={'स्वरसंधी':'sv','व्यंजनसंधी':'vy','विसर्गसंधी':'vi'};
+let flt='all';
+const gname=g=>g==='all'?ui('all'):lang==='en'?GN[g]:g;
+function draw(){
+ $('tabs').innerHTML=GR.map(g=>'<button class="tab c-'+(GC[g]||'all')+(g===flt?' on':'')+'" data-g="'+g+'">'+gname(g)+'</button>').join('');
+ const box=$('rules');box.innerHTML='';
+ RULES.forEach((x,i)=>{
+  if(flt!=='all'&&x[0]!==flt)return;
+  const en=lang==='en',t=en?RULES_EN[i][0]:x[1],ds=en?(RULES_EN[i][1]||x[2]):x[2];
+  const d=document.createElement('div');d.className='card c-'+GC[x[0]];
+  d.innerHTML='<h3>'+t+'<small>'+gname(x[0])+'</small></h3><p>'+ds+'</p><div class="exs"></div>';
+  x[3].forEach(([a,b,o])=>{
+   o=o||{};const r=sandhi(a,b,o),btn=document.createElement('button');btn.className='exb';
+   btn.innerHTML='<span class="q">'+a+' + '+b+'</span><b>'+(r?hl(a,b,r.out):'')+'</b>';
+   btn.onclick=()=>{$('a').value=a;$('b').value=b;$('sp').checked=!!o.sp;$('pk').checked=!!o.pk;$('up').checked=!!o.up;$('ay').checked=!!o.ay;show();window.scrollTo({top:0,behavior:'smooth'})};
+   d.querySelector('.exs').appendChild(btn);
+  });
+  box.appendChild(d);
+ });
+ document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{flt=t.dataset.g;draw()});
+}
+function applyLang(){
+ document.documentElement.lang=lang;document.title=ui('title');
+ document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=ui(e.dataset.i18n));
+ document.querySelectorAll('.lang button').forEach(b=>{const on=b.dataset.l===lang;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ draw();show();
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('sandhi-lang',lang)}catch(e){}applyLang()});
+['a','b','sp','pk','up','ay'].forEach(i=>$(i).addEventListener('input',show));
+applyLang();
+</script>
+</body>
+</html>
